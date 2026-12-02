@@ -7,6 +7,7 @@
 #include <sys/user.h>
 
 int main(int argc, char* argv[]) {
+    long page_size = sysconf(_SC_PAGESIZE);
     pid_t ch_pid = fork();
     if (ch_pid == 0) {
         // Tell parent to trace this process
@@ -34,7 +35,8 @@ int main(int argc, char* argv[]) {
             ptrace((__ptrace_request) PTRACE_GETREGS, ch_pid, nullptr, &regs);
             if (errno)
                 perror("After GETREGS");
-            std::printf("rip = 0x%llx\n", regs.rip);  
+            unsigned long long page_num = regs.rip / page_size;
+            std::printf("rip = 0x%llx page%llx\n", regs.rip, page_num);
             }
             // Continue tracing to the next system call of the child process
             ptrace((__ptrace_request) PTRACE_SINGLESTEP, ch_pid, nullptr, nullptr);
