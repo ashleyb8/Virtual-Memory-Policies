@@ -1,4 +1,0 @@
-/home/brendela/CIS452/VirtualMemory/CMakeFiles/vmtrace.dir
-/home/brendela/CIS452/VirtualMemory/CMakeFiles/short-loop.dir
-/home/brendela/CIS452/VirtualMemory/CMakeFiles/edit_cache.dir
-/home/brendela/CIS452/VirtualMemory/CMakeFiles/rebuild_cache.dir
